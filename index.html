@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гид по ремонту однокомнатной квартиры — Астана</title>
+<meta name="description" content="Пошаговый технический гид по ремонту однокомнатной квартиры от чернового состояния до полной готовности. Этапы, сроки, чек-листы приёмки, материалы и цены в Астане.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,560;9..144,650&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f1e9;
+    --ink:#16324f;
+    --ink-soft:#3a5a74;
+    --blueprint:#2f6690;
+    --blueprint-deep:#16324f;
+    --concrete:#7d7a70;
+    --amber:#c97d2f;
+    --line:#d9d3c3;
+    --card:#fffdf8;
+    --grid-line: rgba(47,102,144,0.08);
+    --mono:'JetBrains Mono', monospace;
+    --display:'Fraunces', serif;
+    --body:'Source Sans 3', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+      var(--paper);
+    background-size: 28px 28px, 28px 28px, auto;
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.6;
+  }
+  a{color:var(--blueprint);}
+  ::selection{background:var(--amber); color:#fff;}
+
+  /* ---- Layout ---- */
+  .shell{
+    display:grid;
+    grid-template-columns: 280px 1fr;
+    max-width:1280px;
+    margin:0 auto;
+  }
+  @media (max-width: 900px){
+    .shell{grid-template-columns: 1fr;}
+    nav.toc{position:static; height:auto; border-right:none; border-bottom:2px solid var(--ink);}
+  }
+
+  /* ---- Hero ---- */
+  header.hero{
+    grid-column:1 / -1;
+    padding:64px 48px 40px;
+    border-bottom:3px solid var(--ink);
+    position:relative;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute; left:48px; right:48px; top:28px; height:1px;
+    background: repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 16px);
+    opacity:.5;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--blueprint);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{content:"⌐"; font-size:16px;}
+  h1.title{
+    font-family:var(--display);
+    font-weight:650;
+    font-optical-sizing:auto;
+    font-size:clamp(34px, 5vw, 58px);
+    line-height:1.04;
+    margin:0 0 14px;
+    color:var(--blueprint-deep);
+  }
+  .subtitle{
+    font-size:19px;
+    max-width:640px;
+    color:var(--ink-soft);
+    margin:0 0 28px;
+  }
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:28px;
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--concrete);
+  }
+  .hero-meta strong{color:var(--ink); font-weight:700;}
+  .price-note{
+    margin-top:28px;
+    max-width:720px;
+    font-size:13.5px;
+    color:var(--concrete);
+    border-left:2px solid var(--amber);
+    padding-left:14px;
+  }
+
+  /* ---- Nav ---- */
+  nav.toc{
+    position:sticky; top:0; align-self:start; height:100vh; overflow-y:auto;
+    border-right:2px solid var(--ink);
+    padding:28px 20px 60px;
+  }
+  nav.toc .nav-label{
+    font-family:var(--mono); font-size:11px; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--concrete); margin-bottom:14px;
+  }
+  nav.toc ol{list-style:none; margin:0; padding:0;}
+  nav.toc li{margin-bottom:2px;}
+  nav.toc a{
+    display:block; text-decoration:none; color:var(--ink);
+    font-size:14px; padding:7px 10px; border-radius:3px;
+    border-left:2px solid transparent;
+  }
+  nav.toc a:hover{background:rgba(47,102,144,0.08); border-left-color:var(--blueprint);}
+  nav.toc a.active{background:rgba(47,102,144,0.12); border-left-color:var(--amber); font-weight:600;}
+  nav.toc .sub{padding-left:22px; font-size:13px; color:var(--ink-soft);}
+  nav.toc .top-item{font-weight:700; margin-top:14px;}
+
+  /* ---- Main ---- */
+  main{padding:0 48px 100px;}
+  section.part{padding-top:56px; scroll-margin-top:12px;}
+  section.part h2.part-title{
+    font-family:var(--display); font-weight:650; font-size:30px;
+    color:var(--blueprint-deep);
+    display:flex; align-items:baseline; gap:14px;
+    border-bottom:2px solid var(--ink); padding-bottom:14px; margin-bottom:22px;
+  }
+  section.part h2.part-title .num{
+    font-family:var(--mono); font-size:16px; color:var(--amber); font-weight:700;
+  }
+  h3.stage-title{
+    font-family:var(--display); font-size:22px; font-weight:650; color:var(--blueprint-deep);
+    margin:44px 0 6px;
+  }
+  h4{
+    font-family:var(--mono); font-size:13px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--ink-soft); margin:22px 0 10px;
+  }
+  .duration{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--mono); font-size:13px; color:var(--concrete);
+    background:var(--card); border:1px solid var(--line); border-radius:3px;
+    padding:5px 10px; margin-bottom:14px;
+  }
+  .duration::before{content:"⏱"; }
+
+  p{margin:0 0 14px;}
+  ul.plain{margin:0 0 16px; padding-left:20px;}
+  ul.plain li{margin-bottom:8px;}
+
+  .note{
+    background:#fbf1e3; border:1px solid #e9d3a8; border-left:3px solid var(--amber);
+    padding:12px 16px; border-radius:3px; font-size:14.5px; margin:16px 0 20px;
+  }
+  .note strong{color:#8a5417;}
+
+  /* ---- Checklist ---- */
+  .checklist{list-style:none; margin:0 0 18px; padding:0;}
+  .checklist li{
+    display:flex; align-items:flex-start; gap:10px;
+    padding:8px 10px; border-bottom:1px dashed var(--line);
+    font-size:14.5px;
+  }
+  .checklist li:last-child{border-bottom:none;}
+  .checklist input[type="checkbox"]{
+    margin-top:3px; width:16px; height:16px; accent-color: var(--blueprint); flex-shrink:0;
+  }
+  .checklist label.done{ text-decoration: line-through; color: var(--concrete); }
+
+  /* ---- Tables ---- */
+  .table-wrap{overflow-x:auto; margin:10px 0 26px; border:1px solid var(--ink); border-radius:4px;}
+  table{border-collapse:collapse; width:100%; min-width:560px; background:var(--card); font-size:14px;}
+  thead th{
+    background:var(--blueprint-deep); color:#fff; text-align:left;
+    padding:10px 12px; font-weight:600; font-size:13px;
+  }
+  tbody td{padding:10px 12px; border-top:1px solid var(--line); vertical-align:top;}
+  tbody tr:nth-child(even){background:#faf8f2;}
+  tbody tr.total td{font-weight:700; background:#eef2ed;}
+
+  /* ---- misc ---- */
+  .stage-index{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+    gap:10px; margin:18px 0 30px;
+  }
+  .stage-index a{
+    display:block; text-decoration:none; border:1px solid var(--line); background:var(--card);
+    border-radius:4px; padding:10px 14px; color:var(--ink); font-size:14px;
+  }
+  .stage-index a span{display:block; font-family:var(--mono); color:var(--amber); font-size:12px;}
+  .stage-index a:hover{border-color:var(--blueprint);}
+
+  footer{
+    grid-column:1/-1; border-top:3px solid var(--ink); padding:36px 48px;
+    font-size:13px; color:var(--concrete); font-family:var(--mono);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  }
+  hr.rule{border:none; border-top:1px solid var(--line); margin:36px 0;}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="hero">
+    <div class="eyebrow">Технический и организационный проект · Астана · 2026</div>
+    <h1 class="title">Гид по ремонту<br>однокомнатной квартиры</h1>
+    <p class="subtitle">От чернового состояния до полной готовности — для заказчика без строительного опыта. Пятнадцать этапов, сроки, контроль качества и цены на материалы по рынку Астаны.</p>
+    <div class="hero-meta">
+      <span><strong>15</strong> этапов ремонта</span>
+      <span><strong>50–70</strong> рабочих дней</span>
+      <span><strong>40–45 м²</strong> расчётная площадь</span>
+      <span><strong>RU</strong> · деловой стиль</span>
+    </div>
+    <p class="price-note">Все цены в документе — ориентировочные, по открытым источникам рынка Астаны на момент подготовки гида. Перед закупкой уточняйте актуальную стоимость у поставщика — цены на стройматериалы меняются часто.</p>
+  </header>
+
+  <nav class="toc">
+    <div class="nav-label">Оглавление</div>
+    <ol>
+      <li><a href="#how-to-use">1. Как пользоваться гидом</a></li>
+      <li><a href="#prep">2. Подготовительный этап</a></li>
+      <li><a href="#stages" class="top-item">3. Этапы ремонта</a></li>
+      <li class="sub"><a href="#s1">3.1 Демонтаж</a></li>
+      <li class="sub"><a href="#s2">3.2 Электрика</a></li>
+      <li class="sub"><a href="#s3">3.3 Сантехника</a></li>
+      <li class="sub"><a href="#s4">3.4 Штукатурка / стяжка</a></li>
+      <li class="sub"><a href="#s5">3.5 Гипсокартон</a></li>
+      <li class="sub"><a href="#s6">3.6 Гидроизоляция</a></li>
+      <li class="sub"><a href="#s7">3.7 Плитка</a></li>
+      <li class="sub"><a href="#s8">3.8 Шпаклевка</a></li>
+      <li class="sub"><a href="#s9">3.9 Откосы</a></li>
+      <li class="sub"><a href="#s10">3.10 Покраска / обои</a></li>
+      <li class="sub"><a href="#s11">3.11 Натяжные потолки</a></li>
+      <li class="sub"><a href="#s12">3.12 Пол</a></li>
+      <li class="sub"><a href="#s13">3.13 Двери</a></li>
+      <li class="sub"><a href="#s14">3.14 Финальный монтаж</a></li>
+      <li class="sub"><a href="#s15">3.15 Уборка и приёмка</a></li>
+      <li><a href="#schedule">4. Сводный график</a></li>
+      <li><a href="#budget">5. Сводная смета</a></li>
+      <li><a href="#buy">6. Где покупать в Астане</a></li>
+      <li><a href="#checklist">7. Чек-лист приёмки</a></li>
+      <li><a href="#legal">8. Договор и гарантия</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <!-- PART 1 -->
+    <section class="part" id="how-to-use">
+      <h2 class="part-title"><span class="num">01</span>Как пользоваться этим гидом</h2>
+      <p>Этот документ — пошаговая инструкция и рабочий чек-лист для человека, который заказывает ремонт, но не обязан разбираться в строительных технологиях. Открывайте нужный раздел перед началом каждого этапа, показывайте бригаде или прорабу, сверяйтесь при приёмке работ.</p>
+      <h4>3 главных правила контроля качества</h4>
+      <ul class="plain">
+        <li><strong>Правило света и уровня.</strong> Держите под рукой строительный уровень (или приложение в телефоне) и фонарик. Отклонение стен и потолка не должно превышать 2 мм под длинным правилом (2 м).</li>
+        <li><strong>Правило «не платить вперёд за весь этап».</strong> Оплата — по факту приёмки этапа (см. Часть 8). Так у бригады есть стимул сделать качественно.</li>
+        <li><strong>Правило фотофиксации.</strong> Фотографируйте проводку, трубы и гидроизоляцию ДО того, как их закроют — это единственный способ проверить их позже.</li>
+      </ul>
+      <div class="note"><strong>Важно:</strong> ремонт почти никогда не идёт строго по плану — сроки могут сдвигаться из-за просушки материалов, доставки или скрытых дефектов квартиры.</div>
+    </section>
+
+    <!-- PART 2 -->
+    <section class="part" id="prep">
+      <h2 class="part-title"><span class="num">02</span>Подготовительный этап</h2>
+      <div class="duration">1–3 недели до начала работ</div>
+      <h4>Что нужно решить заранее</h4>
+      <ul class="plain">
+        <li>Определить бюджет на весь ремонт и заложить резерв 15–20% сверху.</li>
+        <li>Выбрать формат: бригада «под ключ» или отдельные мастера по этапам.</li>
+        <li>Сделать замеры квартиры — нужны для расчёта материалов и сметы.</li>
+        <li>Согласовать, остаются ли перегородки на месте, меняется ли сантехника.</li>
+        <li>Составить простой план расстановки мебели, освещения и розеток — от него зависит разводка, которую потом не переделать без вскрытия стен.</li>
+      </ul>
+      <h4>Документы и договор</h4>
+      <ul class="plain">
+        <li>Договор подряда — обязателен даже при работе со «своими» мастерами.</li>
+        <li>Смета — приложение с перечнем материалов и работ по этапам и ценами.</li>
+        <li>График работ — с датами начала и окончания каждого этапа.</li>
+      </ul>
+      <div class="note"><strong>Важно:</strong> перенос сантехники, объединение санузла или снос несущих элементов в домах Астаны требуют согласования перепланировки — уточняйте это до начала демонтажа.</div>
+    </section>
+
+    <!-- PART 3 -->
+    <section class="part" id="stages">
+      <h2 class="part-title"><span class="num">03</span>Этапы ремонта: последовательность, контроль качества, материалы</h2>
+      <p>15 последовательных этапов от чернового состояния до готового к проживанию жилья. Порядок менять не рекомендуется — каждый следующий этап технологически зависит от предыдущего.</p>
+
+      <div class="stage-index">
+        <a href="#s1">3.1 <span>Демонтаж</span></a>
+        <a href="#s2">3.2 <span>Электрика</span></a>
+        <a href="#s3">3.3 <span>Сантехника</span></a>
+        <a href="#s4">3.4 <span>Штукатурка / стяжка</span></a>
+        <a href="#s5">3.5 <span>Гипсокартон</span></a>
+        <a href="#s6">3.6 <span>Гидроизоляция</span></a>
+        <a href="#s7">3.7 <span>Плитка</span></a>
+        <a href="#s8">3.8 <span>Шпаклевка</span></a>
+        <a href="#s9">3.9 <span>Откосы</span></a>
+        <a href="#s10">3.10 <span>Покраска / обои</span></a>
+        <a href="#s11">3.11 <span>Натяжные потолки</span></a>
+        <a href="#s12">3.12 <span>Напольные покрытия</span></a>
+        <a href="#s13">3.13 <span>Двери</span></a>
+        <a href="#s14">3.14 <span>Финальный монтаж</span></a>
+        <a href="#s15">3.15 <span>Уборка и приёмка</span></a>
+      </div>
+
+      <!-- 3.1 -->
+      <div id="s1">
+        <h3 class="stage-title">3.1 Демонтаж</h3>
+        <div class="duration">3–5 рабочих дней</div>
+        <p>Снимаются старые покрытия: обои, плитка, полы; при необходимости — старые перегородки и дверные коробки. Демонтируются старая сантехника и электрофурнитура.</p>
+        <h4>На что смотреть при приёмке</h4>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c1-1"><label for="c1-1">Старые покрытия сняты до основания — без остатков плитки, краски, обоев</label></li>
+          <li><input type="checkbox" id="c1-2"><label for="c1-2">Несущие элементы не затронуты, если снос не согласован</label></li>
+          <li><input type="checkbox" id="c1-3"><label for="c1-3">Строительный мусор вывезен или не мешает следующему этапу</label></li>
+        </ul>
+        <h4>Материалы и затраты</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Материал / услуга</th><th>Расход</th><th>Ориентир цены, ₸</th><th>Примечание</th></tr></thead>
+          <tbody>
+            <tr><td>Вывоз строительного мусора</td><td>1 машина (~40–45 м²)</td><td>15 000 – 30 000</td><td>Через бригаду или диспетчерские службы Астаны</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <!-- 3.2 -->
+      <div id="s2">
+        <h3 class="stage-title">3.2 Электромонтажные работы (черновые)</h3>
+        <div class="duration">5–7 рабочих дней</div>
+        <p>Штробление стен под кабель-каналы, прокладка новой проводки от щитка до точек розеток, выключателей и освещения, установка/замена щитка и подрозетников.</p>
+        <h4>На что смотреть при приёмке</h4>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c2-1"><label for="c2-1">Проводка проложена строго горизонтально/вертикально, без диагоналей</label></li>
+          <li><input type="checkbox" id="c2-2"><label for="c2-2">В щитке — отдельные автоматы на освещение, розетки комнаты, кухню, УЗО в санузле</label></li>
+          <li><input type="checkbox" id="c2-3"><label for="c2-3">Розетки и выключатели расположены по согласованному плану мебели</label></li>
+          <li><input type="checkbox" id="c2-4"><label for="c2-4">Фото всех штроб с проводкой сделаны ДО заделки, с привязкой по расстояниям</label></li>
+          <li><input type="checkbox" id="c2-5"><label for="c2-5">Прозвонка всех линий выполнена при вас или зафиксирована актом</label></li>
+        </ul>
+        <h4>Материалы и затраты</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Материал</th><th>Расход (на 40–45 м²)</th><th>Ориентир цены, ₸</th><th>Примечание</th></tr></thead>
+          <tbody>
+            <tr><td>Кабель ВВГнг 3×1.5 / 3×2.5</td><td>150–250 м</td><td>250 – 450 за метр</td><td>Проверяйте сертификат и реальное сечение жилы</td></tr>
+            <tr><td>Автоматы, УЗО</td><td>8–12 шт.</td><td>3 500 – 12 000 за шт.</td><td>Не экономьте на бренде — вопрос пожарной безопасности</td></tr>
+            <tr><td>Электрощиток в сборе</td><td>1 шт.</td><td>35 000 – 90 000</td><td>Зависит от количества модулей</td></tr>
+            <tr><td>Подрозетники, коробки</td><td>25–35 шт.</td><td>150 – 400 за шт.</td><td>—</td></tr>
+            <tr><td>Гофра для кабеля</td><td>150–200 м</td><td>80 – 150 за метр</td><td>—</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <!-- 3.3 -->
+      <div id="s3">
+        <h3 class="stage-title">3.3 Сантехническая разводка (черновая)</h3>
+        <div class="duration">3–5 рабочих дней</div>
+        <p>Прокладка труб водоснабжения и канализации от стояка до точек будущей сантехники: раковина, унитаз, стиральная машина, кухонная мойка.</p>
+        <h4>На что смотреть при приёмке</h4>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c3-1"><label for="c3-1">Трубы ГВС и ХВС промаркированы и не перепутаны</label></li>
+          <li><input type="checkbox" id="c3-2"><label for="c3-2">Опрессовка системы под давлением проведена при вас</label></li>
+          <li><input type="checkbox" id="c3-3"><label for="c3-3">Канализация уложена с уклоном — вода уходит самотёком</label></li>
+          <li><input type="checkbox" id="c3-4"><label for="c3-4">Фото разводки труб сделаны до закрытия коробами/стяжкой</label></li>
+        </ul>
+        <h4>Материалы и затраты</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Материал</th><th>Расход</th><th>Ориентир цены, ₸</th><th>Примечание</th></tr></thead>
+          <tbody>
+            <tr><td>Трубы полипропиленовые (водоснабжение)</td><td>15–25 м</td><td>1 200 – 2 500 за метр</td><td>С фитингами, с запасом на подрезку</td></tr>
+            <tr><td>Трубы канализационные ПВХ 50/110 мм</td><td>8–12 м</td><td>1 500 – 3 500 за метр</td><td>—</td></tr>
+            <tr><td>Фитинги, краны шаровые</td><td>комплект</td><td>25 000 – 50 000</td><td>—</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <!-- 3.4 -->
+      <div id="s4">
+        <h3 class="stage-title">3.4 Штукатурка стен и стяжка пола (черновые)</h3>
+        <div class="duration">10–14 рабочих дней, включая высыхание</div>
+        <p>Стены выравниваются штукатуркой по маякам, пол заливается стяжкой. Самый долгий этап: стяжка сохнет примерно 1 мм в сутки на 1 см толщины.</p>
+        <h4>На что смотреть при приёмке</h4>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c4-1"><label for="c4-1">Стены проверены правилом 2 м — зазор не более 2 мм, углы 90°</label></li>
+          <li><input type="checkbox" id="c4-2"><label for="c4-2">На стяжке нет трещин и пустот при простукивании</label></li>
+          <li><input type="checkbox" id="c4-3"><label for="c4-3">Стяжка и штукатурка полностью высохли перед следующим этапом</label></li>
+          <li><input type="checkbox" id="c4-4"><label for="c4-4">Уровень пола одинаков во всех помещениях, если иное не предусмотрено</label></li>
+        </ul>
+        <div class="note"><strong>Важно:</strong> не разрешайте класть плитку или ламинат на непросохшую стяжку — частая причина вздутия полов и плесени в первый год.</div>
+        <h4>Материалы и затраты</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Материал</th><th>Расход</th><th>Ориентир цены, ₸</th><th>Примечание</th></tr></thead>
+          <tbody>
+            <tr><td>Штукатурка гипсовая (мешок 30 кг)</td><td>35–45 мешков</td><td>3 000 – 4 800</td><td>Слой 1–1,5 см на 40–45 м² стен</td></tr>
+            <tr><td>Стяжка / наливной пол (мешок 25 кг)</td><td>60–90 мешков</td><td>2 500 – 4 200</td><td>Зависит от толщины стяжки</td></tr>
+            <tr><td>Грунтовка глубокого проникновения (10 л)</td><td>6–10 канистр</td><td>3 000 – 5 500</td><td>Перед штукатуркой и стяжкой</td></tr>
+            <tr><td>Маяки, серпянка</td><td>комплект</td><td>8 000 – 15 000</td><td>—</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <!-- 3.5 -->
+      <div id="s5">
+        <h3 class="stage-title">3.5 Гипсокартонные конструкции и перегородки</h3>
+        <div class="duration">3–5 рабочих дней</div>
+        <p>Возведение перегородок из гипсокартона на металлическом каркасе, устройство коробов для труб и вентиляции, ниш.</p>
+        <h4>На что смотреть при приёмке</h4>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c5-1"><label for="c5-1">Каркас не «играет» при нажатии, листы без провисаний</label></li>
+          <li><input type="checkbox" id="c5-2"><label for="c5-2">Стыки проклеены серпянкой, швы прошпаклёваны заподлицо</label></li>
+          <li><input type="checkbox" id="c5-3"><label for="c5-3">Трубы внутри короба сверены с фото из этапа 3.3 до зашивки</label></li>
+        </ul>
+        <h4>Материалы и затраты</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Материал</th><th>Расход</th><th>Ориентир цены, ₸</th><th>Примечание</th></tr></thead>
+          <tbody>
+            <tr><td>Гипсокартон стеновой 12,5 мм</td><td>15–25 листов</td><td>2 800 – 3 500 за лист</td><td>KNAUF, Gyproc — проверенные бренды</td></tr>
+            <tr><td>Гипсокартон влагостойкий</td><td>3–5 листов</td><td>2 900 – 3 700 за лист</td><td>Для санузла и кухни у мойки</td></tr>
+            <tr><td>Металлопрофиль (3 м)</td><td>40–60 шт.</td><td>800 – 1 600 за шт.</td><td>—</td></tr>
+            <tr><td>Саморезы, дюбели</td><td>комплект</td><td>5 000 – 8 000</td><td>—</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <!-- 3.6 -->
+      <div id="s6">
+        <h3 class="stage-title">3.6 Гидроизоляция санузла</h3>
+        <div class="duration">1–2 рабочих дня + просушка</div>
+        <p>Обмазочная гидроизоляция пола и нижней части стен санузла перед укладкой плитки — обязательный этап, защищающий соседей снизу от протечки.</p>
+        <h4>На что смотреть при приёмке</h4>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c6-1"><label for="c6-1">Гидроизоляция нанесена сплошным слоем, без пропусков в стыках пол-стена</label></li>
+          <li><input type="checkbox" id="c6-2"><label for="c6-2">Нахлёст на стены в зоне душа/ванны не менее 1,8 м</label></li>
+          <li><input type="checkbox" id="c6-3"><label for="c6-3">Фото сделаны до укладки плитки</label></li>
+        </ul>
+        <h4>Материалы и затраты</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Материал</th><th>Расход</th><th>Ориентир цены, ₸</th><th>Примечание</th></tr></thead>
+          <tbody>
+            <tr><td>Обмазочная гидроизоляция (ведро 18–20 кг)</td><td>2–3 ведра</td><td>12 000 – 22 000 за ведро</td><td>На санузел 4–6 м²</td></tr>
+            <tr><td>Гидроизоляционная лента для стыков</td><td>10–15 м</td><td>1 000 – 2 000 за метр</td><td>—</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <!-- 3.7 -->
+      <div id="s7">
+        <h3 class="stage-title">3.7 Укладка плитки (санузел, фартук кухни)</h3>
+        <div class="duration">5–7 рабочих дней</div>
+        <p>Облицовка стен и пола санузла плиткой или керамогранитом, укладка фартука на кухне.</p>
+        <h4>На что смотреть при приёмке</h4>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c7-1"><label for="c7-1">Швы ровные и одинаковой ширины по всей площади</label></li>
+          <li><input type="checkbox" id="c7-2"><label for="c7-2">Плитка не «звенит» пусто при простукивании</label></li>
+          <li><input type="checkbox" id="c7-3"><label for="c7-3">Уклон пола в санузле — в сторону трапа/слива, если предусмотрен</label></li>
+          <li><input type="checkbox" id="c7-4"><label for="c7-4">Затирка нанесена равномерно, без разводов на плитке</label></li>
+        </ul>
+        <h4>Материалы и затраты</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Материал</th><th>Расход</th><th>Ориентир цены, ₸</th><th>Примечание</th></tr></thead>
+          <tbody>
+            <tr><td>Плитка, эконом-средний сегмент</td><td>25–35 м²</td><td>5 000 – 15 000 за м²</td><td>Премиум-коллекции — от 20 000 ₸/м²</td></tr>
+            <tr><td>Плиточный клей (мешок 25 кг)</td><td>10–15 мешков</td><td>3 500 – 5 500</td><td>Для влажных зон — с маркировкой «бассейн»</td></tr>
+            <tr><td>Затирка (уп. 2 кг)</td><td>4–6 уп.</td><td>2 000 – 4 500</td><td>—</td></tr>
+            <tr><td>Крестики / система выравнивания</td><td>комплект</td><td>3 000 – 6 000</td><td>—</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <!-- 3.8 -->
+      <div id="s8">
+        <h3 class="stage-title">3.8 Шпаклевка стен и потолков (чистовая)</h3>
+        <div class="duration">5–7 рабочих дней + шлифовка</div>
+        <p>Финишное выравнивание стен и потолков под покраску или обои — самый заметный «глазу» этап.</p>
+        <h4>На что смотреть при приёмке</h4>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c8-1"><label for="c8-1">Стены гладкие: при боковом свете фонариком не видно волн и полос</label></li>
+          <li><input type="checkbox" id="c8-2"><label for="c8-2">Углы стен и потолка ровные, без «завалов»</label></li>
+          <li><input type="checkbox" id="c8-3"><label for="c8-3">Нанесён минимум один слой грунтовки перед покраской</label></li>
+        </ul>
+        <div class="note"><strong>Важно:</strong> проверку «светом по касательной» делайте при выключенном верхнем свете — так видны мелкие неровности.</div>
+        <h4>Материалы и затраты</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Материал</th><th>Расход</th><th>Ориентир цены, ₸</th><th>Примечание</th></tr></thead>
+          <tbody>
+            <tr><td>Шпаклёвка финишная (мешок 20 кг)</td><td>40–60 мешков</td><td>3 500 – 6 500</td><td>На стены и потолок 40–45 м²</td></tr>
+            <tr><td>Грунтовка под покраску/обои (10 л)</td><td>5–8 канистр</td><td>3 000 – 5 500</td><td>—</td></tr>
+            <tr><td>Шлифовальная сетка/наждачка</td><td>комплект</td><td>3 000 – 6 000</td><td>—</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <!-- 3.9 -->
+      <div id="s9">
+        <h3 class="stage-title">3.9 Оконные и дверные откосы</h3>
+        <div class="duration">2–3 рабочих дня</div>
+        <p>Отделка откосов штукатуркой или готовыми панелями (сэндвич-панели, ПВХ).</p>
+        <h4>На что смотреть при приёмке</h4>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c9-1"><label for="c9-1">Откосы ровные, без щелей между откосом и рамой</label></li>
+          <li><input type="checkbox" id="c9-2"><label for="c9-2">Утепление монтажной пеной выполнено со стороны улицы</label></li>
+        </ul>
+        <h4>Материалы и затраты</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Материал</th><th>Расход</th><th>Ориентир цены, ₸</th><th>Примечание</th></tr></thead>
+          <tbody>
+            <tr><td>Штукатурка или готовые откосные панели</td><td>3–5 проёмов</td><td>8 000 – 25 000 за проём</td><td>Готовые панели — быстрее и аккуратнее</td></tr>
+            <tr><td>Монтажная пена</td><td>3–5 баллонов</td><td>2 500 – 4 500 за баллон</td><td>—</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <!-- 3.10 -->
+      <div id="s10">
+        <h3 class="stage-title">3.10 Чистовая отделка стен: покраска или обои</h3>
+        <div class="duration">4–6 рабочих дней</div>
+        <p>Финишное покрытие стен — водоэмульсионная краска или обои (флизелиновые, виниловые, бумажные).</p>
+        <h4>На что смотреть при приёмке</h4>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c10-1"><label for="c10-1">Краска нанесена в 2 слоя, без просвечивания и полос от валика</label></li>
+          <li><input type="checkbox" id="c10-2"><label for="c10-2">Обои без пузырей, рисунок совпадает на стыках</label></li>
+          <li><input type="checkbox" id="c10-3"><label for="c10-3">Плинтуса подрезаны под 45° в стыках, без щелей</label></li>
+        </ul>
+        <h4>Материалы и затраты</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Материал</th><th>Расход</th><th>Ориентир цены, ₸</th><th>Примечание</th></tr></thead>
+          <tbody>
+            <tr><td>Краска водоэмульсионная (банка 9–10 л)</td><td>4–6 банок</td><td>12 000 – 25 000 за банку</td><td>На стены и потолок 40–45 м²</td></tr>
+            <tr><td>Обои флизелиновые/виниловые (рулон)</td><td>10–16 рулонов</td><td>3 000 – 12 000 за рулон</td><td>Цена зависит от коллекции</td></tr>
+            <tr><td>Клей для обоев</td><td>3–4 уп.</td><td>1 500 – 3 000</td><td>—</td></tr>
+            <tr><td>Плинтус напольный/потолочный</td><td>35–45 м</td><td>800 – 2 500 за метр</td><td>—</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <!-- 3.11 -->
+      <div id="s11">
+        <h3 class="stage-title">3.11 Натяжные потолки</h3>
+        <div class="duration">1 день на комнату (монтаж) + предварительный замер</div>
+        <p>Монтаж выполняется после «пыльных» и мокрых работ, но до финальной укладки пола.</p>
+        <h4>На что смотреть при приёмке</h4>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c11-1"><label for="c11-1">Полотно натянуто равномерно, без провисаний и складок в углах</label></li>
+          <li><input type="checkbox" id="c11-2"><label for="c11-2">Багет закреплён по периметру без зазоров со стеной</label></li>
+          <li><input type="checkbox" id="c11-3"><label for="c11-3">Точки под светильники — точно по плану освещения</label></li>
+        </ul>
+        <h4>Материалы и затраты</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Материал</th><th>Расход</th><th>Ориентир цены, ₸</th><th>Примечание</th></tr></thead>
+          <tbody>
+            <tr><td>Натяжной потолок (полотно + монтаж)</td><td>40–45 м²</td><td>2 500 – 4 500 за м²</td><td>Матовое полотно — практичный вариант</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <!-- 3.12 -->
+      <div id="s12">
+        <h3 class="stage-title">3.12 Напольные покрытия</h3>
+        <div class="duration">2–3 рабочих дня</div>
+        <p>Укладка финишного пола: ламинат/паркетная доска в жилых комнатах.</p>
+        <h4>На что смотреть при приёмке</h4>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c12-1"><label for="c12-1">Подложка уложена по всей площади без нахлёстов и пропусков</label></li>
+          <li><input type="checkbox" id="c12-2"><label for="c12-2">Компенсационный зазор от стен 8–10 мм</label></li>
+          <li><input type="checkbox" id="c12-3"><label for="c12-3">Стыки плотные, пол не скрипит при нажатии ногой</label></li>
+        </ul>
+        <h4>Материалы и затраты</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Материал</th><th>Расход</th><th>Ориентир цены, ₸</th><th>Примечание</th></tr></thead>
+          <tbody>
+            <tr><td>Ламинат 32 класс</td><td>40–45 м²</td><td>4 000 – 8 000 за м²</td><td>Для комнаты со средней проходимостью</td></tr>
+            <tr><td>Ламинат 33 класс</td><td>40–45 м²</td><td>8 000 – 16 000 за м²</td><td>Дольше служит — окупается с животными/детьми</td></tr>
+            <tr><td>Подложка под ламинат</td><td>40–45 м²</td><td>600 – 1 200 за м²</td><td>—</td></tr>
+            <tr><td>Плинтус напольный</td><td>20–30 м</td><td>800 – 2 500 за метр</td><td>Если не учтён на этапе 3.10</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <!-- 3.13 -->
+      <div id="s13">
+        <h3 class="stage-title">3.13 Установка межкомнатных и входной дверей</h3>
+        <div class="duration">1–2 рабочих дня</div>
+        <p>Монтаж дверных коробок и полотен после укладки напольного покрытия.</p>
+        <h4>На что смотреть при приёмке</h4>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c13-1"><label for="c13-1">Дверь открывается и закрывается плавно, без перекоса</label></li>
+          <li><input type="checkbox" id="c13-2"><label for="c13-2">Замок и ручка работают без заеданий</label></li>
+        </ul>
+        <h4>Материалы и затраты</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Материал</th><th>Расход</th><th>Ориентир цены, ₸</th><th>Примечание</th></tr></thead>
+          <tbody>
+            <tr><td>Межкомнатная дверь (комплект)</td><td>3–4 шт.</td><td>35 000 – 90 000 за комплект</td><td>Цена растёт с классом покрытия</td></tr>
+            <tr><td>Входная металлическая дверь</td><td>1 шт.</td><td>120 000 – 350 000</td><td>Можно менять отдельно от общего ремонта</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <!-- 3.14 -->
+      <div id="s14">
+        <h3 class="stage-title">3.14 Финальный монтаж сантехники и электрики</h3>
+        <div class="duration">2–3 рабочих дня</div>
+        <p>Установка розеток, выключателей, светильников; подключение унитаза, раковины, смесителей, стиральной машины.</p>
+        <h4>На что смотреть при приёмке</h4>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c14-1"><label for="c14-1">Розетки и выключатели закреплены плотно, рамки ровные</label></li>
+          <li><input type="checkbox" id="c14-2"><label for="c14-2">Сантехника подключена без подтёков — проверено набором и сливом воды</label></li>
+          <li><input type="checkbox" id="c14-3"><label for="c14-3">Смесители и сифоны не подтекают после 15–20 минут под нагрузкой</label></li>
+        </ul>
+        <h4>Материалы и затраты</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Материал</th><th>Расход</th><th>Ориентир цены, ₸</th><th>Примечание</th></tr></thead>
+          <tbody>
+            <tr><td>Розетки, выключатели</td><td>25–35 шт.</td><td>2 000 – 6 000 за шт.</td><td>Зависит от бренда и серии</td></tr>
+            <tr><td>Светильники, люстры</td><td>5–7 шт.</td><td>8 000 – 40 000 за шт.</td><td>—</td></tr>
+            <tr><td>Смеситель для ванной/кухни</td><td>2 шт.</td><td>15 000 – 60 000 за шт.</td><td>—</td></tr>
+            <tr><td>Унитаз</td><td>1 шт.</td><td>45 000 – 150 000</td><td>Подвесной с инсталляцией дороже, экономит место</td></tr>
+            <tr><td>Раковина</td><td>1–2 шт.</td><td>20 000 – 60 000 за шт.</td><td>—</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <!-- 3.15 -->
+      <div id="s15">
+        <h3 class="stage-title">3.15 Финальная уборка и приёмка объекта</h3>
+        <div class="duration">1 рабочий день</div>
+        <p>Строительная уборка от пыли и остатков материалов, финальный обход всех этапов по сводному чек-листу (Часть 7).</p>
+        <h4>На что смотреть при приёмке</h4>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c15-1"><label for="c15-1">Проведена именно строительная уборка (плёнка с окон снята, плитка отмыта от затирки)</label></li>
+          <li><input type="checkbox" id="c15-2"><label for="c15-2">Все пункты сводного чек-листа проверены, акт приёмки подписан</label></li>
+          <li><input type="checkbox" id="c15-3"><label for="c15-3">Получены гарантийные документы и остатки материалов (плитка, краска)</label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PART 4 -->
+    <section class="part" id="schedule">
+      <h2 class="part-title"><span class="num">04</span>Сводный график этапов</h2>
+      <p>Ориентировочный график для квартиры 40–45 м². Сроки могут сдвигаться из-за просушки материалов.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Этап</th><th>Длительность</th><th>Примечание</th></tr></thead>
+        <tbody>
+          <tr><td>3.1 Демонтаж</td><td>3–5 дней</td><td>Старт после подписания договора</td></tr>
+          <tr><td>3.2 Электрика (черновая)</td><td>5–7 дней</td><td>Можно частично параллельно с сантехникой</td></tr>
+          <tr><td>3.3 Сантехника (черновая)</td><td>3–5 дней</td><td>Опрессовка обязательна перед закрытием</td></tr>
+          <tr><td>3.4 Штукатурка и стяжка</td><td>10–14 дней</td><td>Самый долгий этап — время на высыхание</td></tr>
+          <tr><td>3.5 Гипсокартон и перегородки</td><td>3–5 дней</td><td>Если есть новые перегородки/короба</td></tr>
+          <tr><td>3.6 Гидроизоляция санузла</td><td>1–2 дня</td><td>+ время на просушку по инструкции состава</td></tr>
+          <tr><td>3.7 Плитка</td><td>5–7 дней</td><td>Санузел, кухонный фартук</td></tr>
+          <tr><td>3.8 Шпаклевка стен/потолков</td><td>5–7 дней</td><td>+ время на шлифовку и грунтовку</td></tr>
+          <tr><td>3.9 Откосы</td><td>2–3 дня</td><td>—</td></tr>
+          <tr><td>3.10 Покраска / обои</td><td>4–6 дней</td><td>—</td></tr>
+          <tr><td>3.11 Натяжные потолки</td><td>1 день/комната</td><td>После покраски, до укладки пола</td></tr>
+          <tr><td>3.12 Напольные покрытия</td><td>2–3 дня</td><td>—</td></tr>
+          <tr><td>3.13 Установка дверей</td><td>1–2 дня</td><td>После укладки пола</td></tr>
+          <tr><td>3.14 Финальный монтаж</td><td>2–3 дня</td><td>—</td></tr>
+          <tr><td>3.15 Уборка и приёмка</td><td>1 день</td><td>Финальный обход по чек-листу</td></tr>
+          <tr class="total"><td>Итого</td><td>50–70 дней</td><td>2–2,5 месяца, без учёта форс-мажоров</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- PART 5 -->
+    <section class="part" id="budget">
+      <h2 class="part-title"><span class="num">05</span>Сводная смета</h2>
+      <p>Расчёт для квартиры 40–45 м², диапазон «эконом – средний сегмент». Стоимость работы посчитана отдельно от материалов.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Категория работ</th><th>Материалы, ₸</th><th>Работа, ₸</th><th>Итого, ₸</th></tr></thead>
+        <tbody>
+          <tr><td>Демонтаж + вывоз мусора</td><td>15 000 – 30 000</td><td>60 000 – 120 000</td><td>75 000 – 150 000</td></tr>
+          <tr><td>Электрика (черновая + финальная)</td><td>250 000 – 450 000</td><td>180 000 – 320 000</td><td>430 000 – 770 000</td></tr>
+          <tr><td>Сантехника (без приборов)</td><td>150 000 – 280 000</td><td>120 000 – 220 000</td><td>270 000 – 500 000</td></tr>
+          <tr><td>Штукатурка + стяжка пола</td><td>350 000 – 550 000</td><td>300 000 – 500 000</td><td>650 000 – 1 050 000</td></tr>
+          <tr><td>Гипсокартонные конструкции</td><td>80 000 – 150 000</td><td>80 000 – 150 000</td><td>160 000 – 300 000</td></tr>
+          <tr><td>Гидроизоляция + плитка</td><td>250 000 – 550 000</td><td>250 000 – 450 000</td><td>500 000 – 1 000 000</td></tr>
+          <tr><td>Шпаклевка + откосы</td><td>200 000 – 350 000</td><td>220 000 – 380 000</td><td>420 000 – 730 000</td></tr>
+          <tr><td>Покраска / обои</td><td>150 000 – 350 000</td><td>150 000 – 280 000</td><td>300 000 – 630 000</td></tr>
+          <tr><td>Натяжные потолки</td><td>100 000 – 200 000</td><td>включено в материал</td><td>100 000 – 200 000</td></tr>
+          <tr><td>Напольные покрытия (ламинат)</td><td>180 000 – 700 000</td><td>80 000 – 150 000</td><td>260 000 – 850 000</td></tr>
+          <tr><td>Двери межкомнатные (3–4 шт.)</td><td>120 000 – 350 000</td><td>30 000 – 60 000</td><td>150 000 – 410 000</td></tr>
+          <tr><td>Сантехприборы</td><td>100 000 – 300 000</td><td>40 000 – 80 000</td><td>140 000 – 380 000</td></tr>
+          <tr><td>Розетки, выключатели, светильники</td><td>150 000 – 400 000</td><td>50 000 – 100 000</td><td>200 000 – 500 000</td></tr>
+          <tr class="total"><td>ИТОГО (ориентир)</td><td>2 100 000 – 4 700 000</td><td>1 500 000 – 2 800 000</td><td>3 600 000 – 7 500 000</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note"><strong>Важно:</strong> итоговая сумма сильно зависит от класса материалов и от того, работаете вы с бригадой «под ключ» или собираете команду мастеров по этапам самостоятельно (обычно на 15–25% дешевле, но требует больше вашего времени на координацию).</div>
+    </section>
+
+    <!-- PART 6 -->
+    <section class="part" id="buy">
+      <h2 class="part-title"><span class="num">06</span>Где покупать материалы в Астане</h2>
+      <ul class="plain">
+        <li>Крупные строительные гипермаркеты — удобны для базовых материалов, стабильное наличие, чеки для гарантии.</li>
+        <li>Специализированные магазины плитки и сантехники — шире выбор коллекций, возможна 3D-визуализация санузла.</li>
+        <li>Строительные рынки — часто дешевле на 10–20%, но требуют личной проверки качества и партии товара.</li>
+        <li>Онлайн-площадки (Satu.kz, OLX.kz) — сравнение цен и поиск остатков материала после чужого ремонта.</li>
+      </ul>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Категория</th><th>Где искать в Астане</th><th>На что обратить внимание</th></tr></thead>
+        <tbody>
+          <tr><td>Гипсокартон, профиль, штукатурка, стяжка, грунтовка</td><td>Строительные гипермаркеты и магазины сухих смесей</td><td>Смотрите дату производства смесей</td></tr>
+          <tr><td>Плитка, керамогранит</td><td>Специализированные салоны плитки</td><td>Проверяйте, что вся плитка из одной партии (calibre/тон)</td></tr>
+          <tr><td>Сантехника</td><td>Магазины сантехники и профильные салоны</td><td>Уточняйте гарантийное обслуживание в Астане</td></tr>
+          <tr><td>Ламинат, напольные покрытия</td><td>Гипермаркеты, магазины напольных покрытий</td><td>Класс износостойкости (32/33), знак EPLF</td></tr>
+          <tr><td>Электротовары</td><td>Электротехнические магазины</td><td>Сечение кабеля и марка автоматов — вопрос безопасности</td></tr>
+          <tr><td>Двери</td><td>Салоны дверей, гипермаркеты</td><td>Срок изготовления под размер проёма — 2–4 недели</td></tr>
+          <tr><td>Остатки/б.у. материалы</td><td>Онлайн-площадки объявлений</td><td>Подходит, если объёма хватает на всё помещение</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- PART 7 -->
+    <section class="part" id="checklist">
+      <h2 class="part-title"><span class="num">07</span>Сводный чек-лист приёмки работ</h2>
+      <p>Используйте как единый лист для финальной приёмки — отмечайте перед каждой оплатой этапа.</p>
+
+      <h4>Демонтаж</h4>
+      <ul class="checklist">
+        <li><input type="checkbox" id="f1-1"><label for="f1-1">Старые покрытия сняты полностью</label></li>
+        <li><input type="checkbox" id="f1-2"><label for="f1-2">Несущие конструкции не повреждены</label></li>
+        <li><input type="checkbox" id="f1-3"><label for="f1-3">Мусор вывезен</label></li>
+      </ul>
+      <h4>Электрика</h4>
+      <ul class="checklist">
+        <li><input type="checkbox" id="f2-1"><label for="f2-1">Штробы ровные, фото сделаны до заделки</label></li>
+        <li><input type="checkbox" id="f2-2"><label for="f2-2">Автоматы на каждую группу, УЗО в санузле</label></li>
+        <li><input type="checkbox" id="f2-3"><label for="f2-3">Розетки/выключатели по плану</label></li>
+        <li><input type="checkbox" id="f2-4"><label for="f2-4">Проводка прозвонена</label></li>
+      </ul>
+      <h4>Сантехника</h4>
+      <ul class="checklist">
+        <li><input type="checkbox" id="f3-1"><label for="f3-1">Опрессовка проведена при вас</label></li>
+        <li><input type="checkbox" id="f3-2"><label for="f3-2">ГВС и ХВС не перепутаны</label></li>
+        <li><input type="checkbox" id="f3-3"><label for="f3-3">Уклон канализации выдержан</label></li>
+        <li><input type="checkbox" id="f3-4"><label for="f3-4">Фото разводки сделаны</label></li>
+      </ul>
+      <h4>Штукатурка и стяжка</h4>
+      <ul class="checklist">
+        <li><input type="checkbox" id="f4-1"><label for="f4-1">Отклонение стен не более 2 мм на правило 2 м</label></li>
+        <li><input type="checkbox" id="f4-2"><label for="f4-2">Стяжка без трещин и пустот</label></li>
+        <li><input type="checkbox" id="f4-3"><label for="f4-3">Материалы высохли перед следующим этапом</label></li>
+      </ul>
+      <h4>Гипсокартон</h4>
+      <ul class="checklist">
+        <li><input type="checkbox" id="f5-1"><label for="f5-1">Каркас не «играет»</label></li>
+        <li><input type="checkbox" id="f5-2"><label for="f5-2">Швы проклеены и прошпаклёваны заподлицо</label></li>
+      </ul>
+      <h4>Гидроизоляция</h4>
+      <ul class="checklist">
+        <li><input type="checkbox" id="f6-1"><label for="f6-1">Нанесена сплошным слоем, нахлёст на стены выдержан</label></li>
+        <li><input type="checkbox" id="f6-2"><label for="f6-2">Фото сделаны до укладки плитки</label></li>
+      </ul>
+      <h4>Плитка</h4>
+      <ul class="checklist">
+        <li><input type="checkbox" id="f7-1"><label for="f7-1">Швы ровные и одинаковой ширины</label></li>
+        <li><input type="checkbox" id="f7-2"><label for="f7-2">Нет пустот при простукивании</label></li>
+        <li><input type="checkbox" id="f7-3"><label for="f7-3">Затирка нанесена аккуратно</label></li>
+      </ul>
+      <h4>Шпаклевка</h4>
+      <ul class="checklist">
+        <li><input type="checkbox" id="f8-1"><label for="f8-1">Стены гладкие при проверке светом по касательной</label></li>
+        <li><input type="checkbox" id="f8-2"><label for="f8-2">Углы ровные</label></li>
+        <li><input type="checkbox" id="f8-3"><label for="f8-3">Грунтовка нанесена перед покраской/обоями</label></li>
+      </ul>
+      <h4>Откосы</h4>
+      <ul class="checklist">
+        <li><input type="checkbox" id="f9-1"><label for="f9-1">Без щелей между откосом и рамой</label></li>
+        <li><input type="checkbox" id="f9-2"><label for="f9-2">Утепление выполнено со стороны улицы</label></li>
+      </ul>
+      <h4>Покраска / обои</h4>
+      <ul class="checklist">
+        <li><input type="checkbox" id="f10-1"><label for="f10-1">Краска в 2 слоя без просветов</label></li>
+        <li><input type="checkbox" id="f10-2"><label for="f10-2">Обои без пузырей, стыки совпадают</label></li>
+        <li><input type="checkbox" id="f10-3"><label for="f10-3">Плинтуса подрезаны на 45° без щелей</label></li>
+      </ul>
+      <h4>Натяжной потолок</h4>
+      <ul class="checklist">
+        <li><input type="checkbox" id="f11-1"><label for="f11-1">Полотно без провисаний и складок</label></li>
+        <li><input type="checkbox" id="f11-2"><label for="f11-2">Точки под светильники — по плану</label></li>
+      </ul>
+      <h4>Пол</h4>
+      <ul class="checklist">
+        <li><input type="checkbox" id="f12-1"><label for="f12-1">Компенсационный зазор 8–10 мм от стен</label></li>
+        <li><input type="checkbox" id="f12-2"><label for="f12-2">Нет скрипа и люфта при нажатии</label></li>
+      </ul>
+      <h4>Двери</h4>
+      <ul class="checklist">
+        <li><input type="checkbox" id="f13-1"><label for="f13-1">Открываются/закрываются без перекоса</label></li>
+        <li><input type="checkbox" id="f13-2"><label for="f13-2">Замок и ручка работают исправно</label></li>
+      </ul>
+      <h4>Финальный монтаж</h4>
+      <ul class="checklist">
+        <li><input type="checkbox" id="f14-1"><label for="f14-1">Розетки/выключатели закреплены ровно</label></li>
+        <li><input type="checkbox" id="f14-2"><label for="f14-2">Сантехника не подтекает после проверки под нагрузкой</label></li>
+      </ul>
+      <h4>Уборка и приёмка</h4>
+      <ul class="checklist">
+        <li><input type="checkbox" id="f15-1"><label for="f15-1">Проведена строительная уборка</label></li>
+        <li><input type="checkbox" id="f15-2"><label for="f15-2">Акт приёмки подписан</label></li>
+        <li><input type="checkbox" id="f15-3"><label for="f15-3">Гарантийные документы получены</label></li>
+      </ul>
+    </section>
+
+    <!-- PART 8 -->
+    <section class="part" id="legal">
+      <h2 class="part-title"><span class="num">08</span>Организационные и юридические моменты</h2>
+      <h4>Договор</h4>
+      <ul class="plain">
+        <li>Заключайте договор в письменном виде даже с частной бригадой.</li>
+        <li>Фиксируйте: перечень работ по этапам, сроки, стоимость, порядок оплаты, гарантийные обязательства (обычно 1–2 года на скрытые работы).</li>
+      </ul>
+      <h4>Порядок оплаты</h4>
+      <ul class="plain">
+        <li>Разбивайте оплату на этапы — не более 30% предоплаты на закупку материалов первого этапа.</li>
+        <li>Не производите полную оплату этапа до проверки по чек-листу (Часть 7).</li>
+      </ul>
+      <h4>Гарантия</h4>
+      <ul class="plain">
+        <li>Требуйте гарантию на скрытые работы (электрика, сантехника, гидроизоляция) — как правило, 12–24 месяца.</li>
+        <li>Сохраняйте фото скрытых работ, чеки и акты приёмки на весь гарантийный срок.</li>
+      </ul>
+      <h4>Общение с бригадой</h4>
+      <ul class="plain">
+        <li>Ведите один канал коммуникации — так все договорённости остаются зафиксированными.</li>
+        <li>Любые изменения проекта фиксируйте в переписке или отдельным пунктом к договору.</li>
+      </ul>
+      <div class="note"><strong>Важно:</strong> этот гид покрывает базовый черновой и чистовой ремонт стандартной однокомнатной квартиры. Перепланировку, сложные инженерные системы и дизайнерские элементы стоит обсуждать отдельно с проектировщиком или дизайнером интерьера.</div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>Гид по ремонту однокомнатной квартиры · Астана · 2026</span>
+    <span>Цены ориентировочные — уточняйте у поставщиков перед закупкой</span>
+  </footer>
+
+</div>
+
+<script>
+  // Persist checklist state locally in the browser
+  document.querySelectorAll('.checklist input[type="checkbox"]').forEach((box) => {
+    const key = 'remont-checklist-' + box.id;
+    const saved = localStorage.getItem(key);
+    if (saved === '1') { box.checked = true; box.nextElementSibling.classList.add('done'); }
+    box.addEventListener('change', () => {
+      localStorage.setItem(key, box.checked ? '1' : '0');
+      box.nextElementSibling.classList.toggle('done', box.checked);
+    });
+  });
+
+  // Highlight active section in nav on scroll
+  const links = Array.from(document.querySelectorAll('nav.toc a'));
+  const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const id = '#' + entry.target.id;
+      const link = links.find(a => a.getAttribute('href') === id);
+      if (!link) return;
+      if (entry.isIntersecting) {
+        links.forEach(a => a.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-10% 0px -70% 0px' });
+  targets.forEach(t => io.observe(t));
+</script>
+
+</body>
+</html>
